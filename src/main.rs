@@ -31,4 +31,50 @@ fn main() {
      * in this case if slot comes >=3 then in this case compiler can not find it
      * at runtime program panics and stops. it shows error as index out of bound.
      */
+
+    /*
+     * u - unsigned
+     * i - signed
+     * defult - i32
+     * usize - matched computer architecture
+     *
+     * f - floating
+     * default - f64
+     */
+
+    let a: f64 = 0.1;
+    let b: f64 = 0.2;
+    println!("{}", a + b);
+    // we get value 0.30000000000000004
+    // so to store money let say $4.50 we use 450 cents to store it. and convert back when printing.
+
+    /*
+     * In case of overflow,
+     * in dev build, program panickes with message of attempt to add with overflow
+     * in release build, number wraps around. let say for u8, 256 becomes 0.
+     */
+    let count: u8 = 255;
+    let a = count.checked_add(1);
+    // either ans or None if not possible - here None
+    let b = count.saturating_add(1);
+    // stops at the end - here 255
+    let c = count.wrapping_add(1);
+    // wraps around on purpose - here 0
+    println!("{a:?} {b} {c}");
+
+    // Rust never mixes number type by self it will give compile error
+    // we convert it using as
+    let a: u32 = 1250;
+    let b: u64 = 5000;
+    let sum = b + a as u64;
+    println!("{sum}");
+
+    let big: u16 = 300;
+    let small = u8::try_from(big);
+    println!("{small:?}");
+
+    let price: u32 = 450;
+    let dollar = price / 100;
+    let cents = price % 100;
+    println!("${dollar}.{cents:02}");
 }
