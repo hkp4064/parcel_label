@@ -77,4 +77,78 @@ fn main() {
     let dollar = price / 100;
     let cents = price % 100;
     println!("${dollar}.{cents:02}");
+
+    // decision making
+    // 2 type - if and match
+    // condition must be bool, rust do not consider number as true or false like c,c++
+    // so `if weight` will give compile error we need `if weight > 0`
+    let weight: u32 = 23500;
+    let mut label = String::from("CXB-1310");
+    if weight > 20000 {
+        label.push_str("HEAVY");
+    }
+    println!("{}", label);
+    // in rust if is an expression which produces value
+    // note that there is no semicolon after value inside condition block like only `"HEAVY"` not `"HEAVY";`
+    // all blocks must return same type of value
+    let handling = if weight > 20000 { "HEAVY" } else { "STANDARD" };
+    println!("{}", handling);
+
+    let weight: u32 = 2400;
+    let cents = if weight < 1000 {
+        450
+    } else if weight < 5000 {
+        790
+    } else if weight < 20000 {
+        1490
+    } else {
+        2900
+    };
+    println!("{} cents", cents);
+
+    /*
+     * match compares value against a list of patterns from top to bottom and run the first one that fits
+     * each pattern with the code after it is called arm
+     * match must cover every possible value
+     */
+    // here ..= means both end value is included
+    // _ matches anything thats left
+    let cents = match weight {
+        0..=999 => 450,
+        1000..=4999 => 790,
+        5000..=19999 => 1490,
+        _ => 2900,
+    };
+    println!("{} cents", cents);
+
+    // repeating things
+    // loop - repeates forever until we break
+    // loop can also hand back value through break
+    let shelf = ["CXB-1024", "CXB-2210", "", "CXB-0977"];
+    let mut slot = 0;
+    let free = loop {
+        if shelf[slot].is_empty() {
+            break slot;
+        }
+        slot += 1;
+    };
+    println!("Free slot: {}", free);
+    // while loop - it repeats until the condition is true
+    let mut room_kg = 9;
+    let parcel_kg = 3;
+    while room_kg >= parcel_kg {
+        room_kg -= parcel_kg;
+        println!("Loaded, {} kg left", room_kg);
+    }
+    // for - goes through values one at a time
+    for van in 1..=3 {
+        println!("Van {} ready", van);
+    }
+    // 0..=3 -> 0,1,2,3
+    // 0..3 -> 0,1,2
+
+    // also loop over array using for
+    for code in shelf {
+        println!("{}", code);
+    }
 }
