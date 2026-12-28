@@ -1,5 +1,39 @@
 const MAX_WEIGHT: u32 = 30_000; // must alwasy have type written and here 30_000 = 30000. it's for readibality
 
+/*
+ * fn starts a function then name
+ * inside parentheses we write parameters, every parameter must have it's type defined
+ * then we write -> and then return type
+ * a function gives back the value of the last expression in it's body
+ * we use return when we want to leave early before the end
+ */
+fn price_for(weight: u32) -> u32 {
+    if weight == 0 {
+        return 0;
+    }
+    match weight {
+        0..=2000 => 450,
+        _ => 820,
+    }
+}
+
+// Note : semicolon turns expression into statement
+// statements do something but does not gives value whicle expression gives value
+// in error () means unit means no value
+
+/*
+ * In rust, function always takes fix number of arguments each with fix type
+ * println! can have many arguments and it also has to match that {} and value match up
+ * so it's macro
+ */
+
+// we can write our own macro like below
+macro_rules! label {
+    ($($line:expr),*) => {
+        $(println!("| {}",$line);)*
+    };
+}
+
 fn main() {
     let mut weight = 1200; // rust automatically assign type, here default integer type is i32
     weight = 1350;
@@ -77,6 +111,10 @@ fn main() {
     let dollar = price / 100;
     let cents = price % 100;
     println!("${dollar}.{cents:02}");
+    // plain {} prints the value in form ment for users
+    // tuple of array can not be print using {array_name} or {tuple}
+    // for that we add colon and question mark like {array_name:?}
+    // here :? is debug formate ment for developers
 
     // decision making
     // 2 type - if and match
@@ -151,4 +189,15 @@ fn main() {
     for code in shelf {
         println!("{}", code);
     }
+
+    // when same code needed i more then one place we will five it a name (create function)
+    let cents = price_for(weight);
+
+    let a = vec![5, 7, 9];
+    // creates vector (array that can grow)
+    let (dollars, rest) = (cents / 100, cents % 100);
+    let text = format!("${dollars}.{rest:02}");
+    // format! works like println! but gives value back instead of prinitng it
+
+    label!("CXB-1024", "Emma Carter", "$4.50");
 }
