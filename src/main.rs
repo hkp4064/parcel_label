@@ -1,3 +1,5 @@
+use std::io; // standard input output library
+
 const MAX_WEIGHT: u32 = 30_000; // must alwasy have type written and here 30_000 = 30000. it's for readibality
 
 /*
@@ -200,4 +202,27 @@ fn main() {
     // format! works like println! but gives value back instead of prinitng it
 
     label!("CXB-1024", "Emma Carter", "$4.50");
+
+    // input-output
+    println!("Weight in grams:");
+    let mut weight = String::new();
+    io::stdin()
+        .read_line(&mut weight)
+        .expect("Could not read input");
+    let weight: u32 = weight.trim().parse().expect("Please type a number");
+    println!("{}", weight);
+
+    // batter way
+    let weight: u32 = loop {
+        println!("Weight in grams:");
+        let mut text = String::new();
+        io::stdin()
+            .read_line(&mut text)
+            .expect("Could not read input");
+        match text.trim().parse() {
+            Ok(n) => break n,
+            Err(_) => println!("Whole grams only"),
+        }
+    };
+    println!("{}", weight);
 }
